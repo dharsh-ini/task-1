@@ -1,0 +1,169 @@
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #f4f4f4;
+}
+
+
+.navbar {
+    background-color: #333;
+    padding: 15px;
+    color: white;
+}
+
+.navbar .logo h1 {
+    margin: 0;
+    font-size: 1.8em;
+}
+
+.navbar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.navbar nav ul li {
+    margin-left: 20px;
+}
+
+.navbar nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1em;
+}
+
+.navbar nav ul li a:hover {
+    text-decoration: underline;
+}
+
+
+.courses-section {
+    padding: 40px 0;
+    background-color: #fff;
+}
+
+.courses-section h2 {
+    text-align: center;
+    font-size: 2.5em;
+    color: #333;
+}
+
+.courses-section p {
+    text-align: center;
+    font-size: 1.2em;
+    color: #666;
+    margin-top: 10px;
+}
+
+/* Courses Overview */
+.courses-overview {
+    margin: 30px 0;
+    text-align: center;
+}
+
+.courses-overview h3 {
+    font-size: 2em;
+    color: #333;
+}
+
+.courses-overview ul {
+    list-style: none;
+    padding: 0;
+}
+
+.courses-overview ul li {
+    font-size: 1.1em;
+    color: #666;
+    margin: 10px 0;
+}
+
+/* Course Cards */
+.course-cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.course-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 300px;
+    text-align: center;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.course-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.course-card h3 {
+    font-size: 1.8em;
+    color: #333;
+    margin: 20px 0;
+}
+
+.course-card p {
+    font-size: 1em;
+    color: #666;
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+.course-card .btn {
+    background-color: #333;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease;
+}
+
+.course-card .btn:hover {
+    background-color: #555;
+}
+
+/* Testimonials Section */
+.testimonials {
+    margin-top: 50px;
+    text-align: center;
+    background-color: #f9f9f9;
+    padding: 30px 20px;
+}
+
+.testimonials h3 {
+    font-size: 2.5em;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.testimonial-item {
+    margin-bottom: 20px;
+    font-size: 1.1em;
+    color: #666;
+}
+
+.testimonial-item strong {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+}

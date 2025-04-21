@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Competitive Exam App</title>
+    <link rel="stylesheet" href="styles/quiz.css">
+</head>
+<body>
+    <header>
+        <h1>Quiz</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Quiz Section -->
+    <section class="quiz-section">
+        <div class="container">
+            <h2>Take the Quiz</h2>
+            <form id="quiz-form">
+                <!-- Select Exam Type -->
+                <label for="exam-type">Select Exam Type:</label><br>
+                <select id="exam-type">
+                    <option value="neet">NEET</option>
+                    <option value="gate">GATE</option>
+                    <option value="jee">JEE</option>
+                </select><br><br>
+
+            
+                <div id="questions">
+                  
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit">Submit Quiz</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Competitive Exam App. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Sample questions for each exam type
+        const quizQuestions = {
+    neet: [
+        { question: "What is the chemical symbol of water?", options: ["H2O", "CO2", "O2", "NaCl"], correctAnswer: "H2O" },
+        { question: "Which organ is responsible for pumping blood?", options: ["Heart", "Liver", "Brain", "Lungs"], correctAnswer: "Heart" },
+        { question: "What is the atomic number of Carbon?", options: ["6", "12", "8", "10"], correctAnswer: "6" },
+        { question: "What is the chemical symbol of Sodium?", options: ["Na", "K", "Cl", "Ca"], correctAnswer: "Na" },
+        { question: "Which gas is most abundant in the Earth's atmosphere?", options: ["Nitrogen", "Oxygen", "Carbon Dioxide", "Hydrogen"], correctAnswer: "Nitrogen" },
+        { question: "What is the pH level of pure water?", options: ["7", "8", "6", "5"], correctAnswer: "7" },
+        { question: "Which part of the brain controls breathing?", options: ["Medulla Oblongata", "Cerebrum", "Cerebellum", "Thalamus"], correctAnswer: "Medulla Oblongata" },
+        { question: "What is the most abundant element in the Earth's crust?", options: ["Oxygen", "Silicon", "Aluminum", "Iron"], correctAnswer: "Oxygen" },
+        { question: "Which vitamin is produced by exposure to sunlight?", options: ["Vitamin D", "Vitamin A", "Vitamin C", "Vitamin B12"], correctAnswer: "Vitamin D" },
+        { question: "What is the unit of electric current?", options: ["Ampere", "Volt", "Watt", "Ohm"], correctAnswer: "Ampere" }
+    ],
+    gate: [
+        { question: "What is the derivative of sin(x)?", options: ["cos(x)", "-sin(x)", "tan(x)", "sec(x)"], correctAnswer: "cos(x)" },
+        { question: "What is the value of pi?", options: ["3.14", "3.141", "3.14159", "22/7"], correctAnswer: "3.14159" },
+        { question: "What is the unit of force?", options: ["Newton", "Joule", "Pascal", "Watt"], correctAnswer: "Newton" },
+        { question: "What is the derivative of cos(x)?", options: ["-sin(x)", "cos(x)", "tan(x)", "sec(x)"], correctAnswer: "-sin(x)" },
+        { question: "What is the formula for the area of a circle?", options: ["πr^2", "2πr", "πd", "r^2π"], correctAnswer: "πr^2" },
+        { question: "What is the integral of 1/x?", options: ["ln(x)", "x^2", "e^x", "x"], correctAnswer: "ln(x)" },
+        { question: "What is the gravitational constant?", options: ["6.674 × 10^-11", "9.8", "3 × 10^8", "8.314"], correctAnswer: "6.674 × 10^-11" },
+        { question: "What is the unit of pressure?", options: ["Pascal", "Newton", "Joule", "Watt"], correctAnswer: "Pascal" },
+        { question: "What is the derivative of tan(x)?", options: ["sec^2(x)", "cos(x)", "sin(x)", "sec(x)"], correctAnswer: "sec^2(x)" },
+        { question: "What is the first law of thermodynamics?", options: ["Energy cannot be created or destroyed", "E = mc^2", "Force = mass × acceleration", "Pressure × Volume = constant"], correctAnswer: "Energy cannot be created or destroyed" }
+    ],
+    jee: [
+        { question: "What is the square root of 16?", options: ["4", "5", "6", "8"], correctAnswer: "4" },
+        { question: "What is the formula for the area of a circle?", options: ["πr^2", "2πr", "πd", "r^2π"], correctAnswer: "πr^2" },
+        { question: "Who discovered the law of gravity?", options: ["Newton", "Einstein", "Galileo", "Tesla"], correctAnswer: "Newton" },
+        { question: "What is the value of acceleration due to gravity on Earth?", options: ["9.8 m/s²", "10 m/s²", "9.81 m/s²", "8.9 m/s²"], correctAnswer: "9.8 m/s²" },
+        { question: "What is the derivative of x²?", options: ["2x", "x", "x²", "2x²"], correctAnswer: "2x" },
+        { question: "What is the formula for the volume of a cylinder?", options: ["πr²h", "2πr²h", "πr²", "πdh"], correctAnswer: "πr²h" },
+        { question: "Which element is a noble gas?", options: ["Neon", "Oxygen", "Nitrogen", "Carbon"], correctAnswer: "Neon" },
+        { question: "What is the molecular formula for methane?", options: ["CH₄", "C₂H₆", "C₃H₈", "CH₃OH"], correctAnswer: "CH₄" },
+        { question: "What is the SI unit of energy?", options: ["Joule", "Newton", "Watt", "Pascal"], correctAnswer: "Joule" },
+        { question: "What is the chemical formula for sulfuric acid?", options: ["H₂SO₄", "HCl", "HNO₃", "CH₃COOH"], correctAnswer: "H₂SO₄" }
+    ]
+};
+
+        // Function to load the questions based on the selected exam type
+        function loadQuizQuestions() {
+            const examType = document.getElementById("exam-type").value;
+            const questionsContainer = document.getElementById("questions");
+            const questions = quizQuestions[examType];
+
+            let questionHTML = '';
+            questions.forEach((question, index) => {
+                questionHTML += `
+                    <div class="question">
+                        <h3>${index + 1}. ${question.question}</h3>
+                        ${question.options.map((option, i) => `
+                            <input type="radio" name="question${index}" value="${option}" id="question${index}-option${i}">
+                            <label for="question${index}-option${i}">${option}</label><br>
+                        `).join('')}
+                    </div>
+                `;
+            });
+
+            questionsContainer.innerHTML = questionHTML;
+        }
+
+        // Event listener for exam type change to reload questions
+        document.getElementById("exam-type").addEventListener("change", loadQuizQuestions);
+
+        // Handle quiz form submission
+        document.getElementById("quiz-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const examType = document.getElementById("exam-type").value;
+            const selectedAnswers = [];
+            const questions = quizQuestions[examType];
+
+            // Collect user answers
+            questions.forEach((question, index) => {
+                const selectedOption = document.querySelector(`input[name="question${index}"]:checked`);
+                if (selectedOption) {
+                    selectedAnswers.push({
+                        question: question.question,
+                        selectedAnswer: selectedOption.value,
+                        correctAnswer: question.correctAnswer
+                    });
+                }
+            });
+
+            // Redirect to result page with the selected answers
+            localStorage.setItem('quizAnswers', JSON.stringify(selectedAnswers));
+            window.location.href = 'result.html';  // Redirect to result page
+        });
+
+        // Initial load of quiz questions for the default exam type (NEET)
+        loadQuizQuestions();
+    </script>
+</body>
+</html>

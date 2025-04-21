@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results - Competitive Exam App</title>
+    <link rel="stylesheet" href="styles/result.css">
+</head>
+<body>
+    <header>
+        <h1>Quiz Results</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="courses.html">Courses</a></li>
+                <li><a href="quiz.html">Quiz</a></li>
+                <li><a href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="result-section">
+        <div class="container">
+            <h2>Your Results</h2>
+            <div id="quiz-results"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Competitive Exam App. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Display quiz results
+        const quizResultsContainer = document.getElementById('quiz-results');
+        const quizAnswers = JSON.parse(localStorage.getItem('quizAnswers'));
+
+        let resultHTML = '';
+        let correctCount = 0;
+
+        quizAnswers.forEach((answer, index) => {
+            const isCorrect = answer.selectedAnswer === answer.correctAnswer;
+            if (isCorrect) {
+                correctCount++;
+            }
+
+            resultHTML += `
+                <div class="result">
+                    <h3>${index + 1}. ${answer.question}</h3>
+                    <p><strong>Your Answer:</strong> ${answer.selectedAnswer}</p>
+                    <p><strong>Correct Answer:</strong> ${answer.correctAnswer}</p>
+                    <p><strong>Status:</strong> ${isCorrect ? 'Correct' : 'Incorrect'}</p>
+                </div>
+            `;
+        });
+
+        resultHTML += `<h3>Total Correct Answers: ${correctCount}/${quizAnswers.length}</h3>`;
+
+        quizResultsContainer.innerHTML = resultHTML;
+    </script>
+</body>
+</html>
